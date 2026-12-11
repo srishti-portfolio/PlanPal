@@ -10,7 +10,7 @@ PlanPal helps people organise **weddings, birthdays, anniversaries and community
 | --- | --- | --- |
 | Frontend | React 18 + Vite, React Router | Vercel |
 | Backend | Node 22, Express 5, Zod | Render |
-| Database | PostgreSQL | Render Postgres |
+| Database | PostgreSQL | Neon Postgres |
 | GenAI | `@google/genai`, Gemini 3.8 Flash (low thinking for fast replies) | Google AI Studio |
 | Email | Brevo HTTP API or any SMTP server (printed to the console in development) | — |
 
@@ -114,8 +114,8 @@ Run `npm install` in `server` and `client` again if a `package.json` changed. `.
 
 ## Deploy
 
-### 1. Database (Render)
-**New + → Postgres**, Free plan. When it's ready, keep both the **Internal** URL (for the backend on Render) and the **External** URL (for local development).
+### 1. Database (Neon)
+**New + → Postgres**, Free plan.
 
 ### 2. Backend (Render web service)
 **New + → Web Service**, then connect the GitHub repo:
@@ -134,8 +134,8 @@ Environment variables:
 | --- | --- |
 | `NODE_ENV` | `production` |
 | `NODE_VERSION` | `22` |
-| `DATABASE_URL` | The database's **Internal** URL |
-| `DATABASE_SSL` | `false` (internal connections don't need SSL) |
+| `DATABASE_URL` | The database's URL |
+| `DATABASE_SSL` | `true` (external connections need SSL) |
 | `JWT_SECRET` | A new random 32+ character string |
 | `GEMINI_API_KEY` | Your Gemini key |
 | `GEMINI_MODEL` | `gemini-3.8-flash` |
